@@ -1,0 +1,28 @@
+const axios = require('axios');
+const { getSummary } = require('./reportManager');
+
+async function sendSlackNotification() {
+  const webhook = process.env.AT_SLACK_WEBHOOK;
+
+  if (!webhook) {
+    throw new Error("❌ Slack webhook missing");
+  }
+
+  const summary = getSummary();
+
+  const message = {
+    text: `🚀 Test Execution Summary
+✅ Passed: ${summary.passed}
+❌ Failed: ${summary.failed}
+⚠️ Healed: ${summary.healed}
+
+🔥 Flaky Elements:
+${Object.entries(summary.healingDetails)
+  .map(([k, v]) => `${k}: ${v}`)
+  .join('\n')}`
+  };
+
+  await axios.post(webhook, message);
+}
+
+module.exports = { sendSlackNotification };

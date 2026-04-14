@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Playwright Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+    }
+
+    .card {
+      padding: 20px;
+      margin: 10px;
+      border-radius: 10px;
+      display: inline-block;
+      width: 200px;
+      text-align: center;
+    }
+
+    .passed { background: #16a34a; }
+    .failed { background: #dc2626; }
+    .healed { background: #f59e0b; }
+
+    table {
+      margin-top: 20px;
+      width: 50%;
+      border-collapse: collapse;
+    }
+
+    td, th {
+      border: 1px solid #444;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🚀 Playwright Dashboard</h1>
+
+<div id="cards"></div>
+
+<h2>🧠 Healing Stats</h2>
+<table id="healingTable"></table>
+
+<script>
+async function loadData() {
+  const summary = await fetch('/api/summary').then(r => r.json());
+  const healing = await fetch('/api/healing').then(r => r.json());
+
+  // Cards
+  document.getElementById('cards').innerHTML = `
+    <div class="card passed">✅ Passed<br>${summary.passed}</div>
+    <div class="card failed">❌ Failed<br>${summary.failed}</div>
+    <div class="card healed">⚠️ Healed<br>${summary.healed}</div>
+  `;
+
+  // Healing table
+  let rows = "<tr><th>Element</th><th>Heal Count</th></tr>";
+  for (let key in healing) {
+    rows += `<tr><td>${key}</td><td>${healing[key]}</td></tr>`;
+  }
+
+  document.getElementById('healingTable').innerHTML = rows;
+}
+
+loadData();
+setInterval(loadData, 3000);
+</script>
+
+</body>
+</html>

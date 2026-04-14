@@ -1,0 +1,21 @@
+{
+  "name": "playwright-self-healing-framework",
+  "version": "1.0.0",
+  "description": "AI-style self-healing Playwright automation framework with memory-based locator recovery",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+
+    "allure:generate": "allure generate allure-results -o allure-report --clean",
+    "allure:open": "allure open allure-report",
+
+    "test:allure": "playwright test && node scripts/generateHealingWidget.js && allure generate allure-results -o allure-report --clean && allure open allure-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "allure-commandline": "^2.38.1",
+    "allure-playwright": "^3.7.1",
+    "axios": "^1.0.0"
+  }
+}
